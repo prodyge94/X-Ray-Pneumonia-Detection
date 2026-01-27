@@ -1,1 +1,8 @@
 data/
+
+.idea
+project
+*.class
+*.log
+target
+
