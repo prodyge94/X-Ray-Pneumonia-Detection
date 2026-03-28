@@ -1,5 +1,5 @@
 
-``InferenePipelineRunner`` est un orchestrateur stateless qui gère le pipeline d'inférence.
+``InferencePipelineRunner`` est un orchestrateur stateless qui gère le pipeline d'inférence.
 
 - aucun state => object singleton
 - expose une méthode run pour appeler le pipeline d'inférence
@@ -8,7 +8,7 @@
 Son rôle est de :
 
 1. Lire le dataset 
-2. Lancer la transformation Spark pour traitement avant l'inférence
+2. Lancer la transformation Spark pour faire l'inférence à partir des features déjà prétraitées
 3. Appeler le prédicteur TensorFlow pour faire les prédictions
 4. Ecrire le résultat 
 
@@ -45,11 +45,12 @@ new Iterator[PredictionRow]{
     
     override def next(): PredictionRow = {
         val featureRow = rows.next()
-        // transformer featureRow en tenseur d'entrée pour le modèle
-        // appeler le prédicteur TensorFlow pour obtenir la prédiction
+        // appeler le prédicteur TensorFlow pour obtenir les scores des classes
+        // choisir la classe prédite à partir du score maximal
         // construire et retourner un PredictionRow avec les résultats
+
     }
-    }
+}
 ```     
 
 Cette syntaxe compacte signifie simplement : 
@@ -80,6 +81,64 @@ Il est à comprendre que le lien entre ``Iterator[PredictionRow]`` et les rows p
 ```scala 
 val row = rows.next()
 ```
+
+## Logique de prédiction multiclasses
+
+Le projet n'est plus en classification binaire.
+
+Le modèle TensorFlow exporté renvoie maintenant une sortie de forme `(None, 3)` :
+- un score pour `NORMAL`
+- un score pour `PNEUMONIA_BACTERIA`
+- un score pour `PNEUMONIA_VIRUS`
+
+Le rôle de `TensorflowPredictor` est de lire ces 3 scores et de les retourner sous forme d'un `Array[Float]`.
+
+Ensuite, `InferencePipelineRunner` transforme ces scores en prédiction finale.
+
+Extrait de logique :
+
+```scala
+val scores = predictor.predict(
+    row.features,
+    row.featureHeight,
+    row.featureWidth
+)
+
+val (predictedScore, predictedLabelId) =
+    scores.zipWithIndex.maxBy { case (score, _) => score }
+```
+
+### Explication
+
+- `scores` contient les 3 scores renvoyés par le modèle
+- `zipWithIndex` associe chaque score à son indice
+- `maxBy` sélectionne le couple dont le score est le plus élevé
+
+Exemple mental :
+
+```scala
+scores = Array(0.05f, 0.20f, 0.75f)
+```
+
+après `zipWithIndex` :
+
+```scala
+Array((0.05f, 0), (0.20f, 1), (0.75f, 2))
+```
+
+puis `maxBy` retourne :
+
+```scala
+(0.75f, 2)
+```
+
+Donc :
+- `predictedScore = 0.75f`
+- `predictedLabelId = 2`
+
+Autrement dit :
+- la classe prédite est celle dont le score est le plus élevé
+- le score stocké dans `PredictionRow` correspond au score de la classe prédite
 
 <span style="color:yellow;font-weight:bold">Ancien bug</span> : on fermait le modèle à la fin de la création de l'iterator, pas à la fin de sa consommation.
 

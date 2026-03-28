@@ -25,7 +25,7 @@ final class TensorflowPredictor(modelPath: String) extends AutoCloseable {
     private val inferenceFunction = modelBundle.function("serve")
 
 
-    def predict(features: Seq[Float], height: Int, width: Int) : Float = {
+    def predict(features: Seq[Float], height: Int, width: Int) : Array[Float] = {
 
         // 2. Vérifier que la taille des features est cohérente 
         val expectedSize = height * width 
@@ -50,7 +50,12 @@ final class TensorflowPredictor(modelPath: String) extends AutoCloseable {
 
             try {
                 val outputScoreTensor = outputTensor.asInstanceOf[TFloat32]
-                outputScoreTensor.getFloat(0, 0)
+                Array(
+                    outputScoreTensor.getFloat(0, 0),
+                    outputScoreTensor.getFloat(0, 1),
+                    outputScoreTensor.getFloat(0, 2),
+                )
+
             } finally {
                 outputTensor.close()
             }

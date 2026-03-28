@@ -8,7 +8,7 @@ Responsable de l'application Streamlit.
 
 Construire une application de démonstration permettant de charger une image, lancer le flux prévu par le projet et afficher le résultat de manière claire.
 
-Ahmed peut commencer immédiatement à partir de la classification actuelle à 2 classes, puis faire évoluer l'affichage lorsque le projet passera complètement à 3 classes.
+Ahmed peut maintenant s'appuyer directement sur la classification actuelle à 3 classes pour construire l'interface et préparer l'affichage final des prédictions.
 Il peut aussi s'inspirer du squelette d'interface déjà utilisé dans le projet Spark Core du groupe : [`../../spark-core/project/MRI-Brain-Tumor-Classification`](../../spark-core/project/MRI-Brain-Tumor-Classification), afin de réutiliser une base de travail connue.
 Le flux retenu pour la démo est le suivant : Streamlit dépose l'image dans `demo/input/`, le préprocessing Spark écrit `demo/features.parquet/`, puis l'inférence Spark écrit `demo/predictions.parquet/`, que l'application lit ensuite.
 
@@ -17,7 +17,7 @@ Le flux retenu pour la démo est le suivant : Streamlit dépose l'image dans `de
 - initialiser l'application Streamlit
 - ajouter l'upload d'image
 - afficher la prédiction du modèle
-- brancher l'interface sur la classification actuelle à 2 classes
+- brancher l'interface sur la classification actuelle à 3 classes
 - écrire l'image uploadée dans `demo/input/`
 - lire le résultat produit dans `demo/predictions.parquet/`
 - préparer l'affichage de la visualisation de localisation
@@ -27,7 +27,7 @@ Le flux retenu pour la démo est le suivant : Streamlit dépose l'image dans `de
 ## Livrables attendus
 
 - une application Streamlit exécutable localement
-- un flux fonctionnel : image chargée -> prédiction affichée avec la classification actuelle
+- un flux fonctionnel : image chargée -> prédiction 3 classes affichée
 - une intégration claire avec le flux `demo/input/` -> `demo/features.parquet/` -> `demo/predictions.parquet/`
 - un emplacement prêt pour intégrer l'affichage de la heatmap
 - une interface suffisamment claire pour une démonstration de projet

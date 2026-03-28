@@ -44,20 +44,20 @@
 - `[x]` Confirmer la structure réelle des classes du dataset
   Le dossier `PNEUMONIA` contient des fichiers distinguant explicitement des cas `bacteria` et `virus`, ce qui permet de définir une classification à 3 classes.
 
-- `[ ]` Définir le mapping final des labels
-  Il faut fixer clairement la convention de labels utilisée dans tout le projet, par exemple `NORMAL = 0`, `PNEUMONIA_BACTERIA = 1`, `PNEUMONIA_VIRUS = 2`.
+- `[x]` Définir le mapping final des labels
+  La convention retenue dans le projet est maintenant : `NORMAL = 0`, `PNEUMONIA_BACTERIA = 1`, `PNEUMONIA_VIRUS = 2`.
 
-- `[ ]` Reconstruire un split de validation cohérent
-  Le split de validation actuel n'est pas adapté à 3 classes. Il faut créer une validation contenant bien les trois classes, en particulier la classe virale.
+- `[x]` Reconstruire un split de validation cohérent
+  Le split `val` est maintenant conservé puis complété à partir de `train` pour obtenir une validation équilibrée à 100 exemples par classe.
 
-- `[ ]` Adapter le pipeline de préprocessing à 3 classes
-  Le préprocessing devra produire le nouveau label à partir des noms de fichiers ou d'une logique de mapping explicite.
+- `[x]` Adapter le pipeline de préprocessing à 3 classes
+  Le préprocessing produit maintenant les labels 3 classes à partir des noms de fichiers et écrit un `features.parquet` cohérent avec ce nouveau cadrage.
 
-- `[ ]` Adapter l'entraînement TensorFlow à 3 classes
-  Il faudra réaligner les labels, la dernière couche du modèle, la fonction de perte, les métriques et la lecture des résultats.
+- `[x]` Adapter l'entraînement TensorFlow à 3 classes
+  Le notebook d'entraînement utilise maintenant une sortie multiclasses cohérente avec les labels `0`, `1`, `2`.
 
-- `[ ]` Adapter l'inférence Scala à 3 classes
-  Le pipeline d'inférence devra lire une sortie multiclasses, produire le bon `predictedLabelId` et exposer proprement les scores utiles.
+- `[x]` Adapter l'inférence Scala à 3 classes
+  Le pipeline d'inférence lit maintenant une sortie TensorFlow multiclasses et choisit la classe prédite à partir du score maximal.
 
 - `[ ]` Réévaluer les métriques et la validation
   Le changement du nombre de classes implique de revoir l'évaluation, les métriques par classe et la lecture des résultats.
@@ -114,7 +114,7 @@
 - `[x]` Préprocessing Spark Scala
 - `[x]` Entraînement TensorFlow
 - `[x]` Inférence Spark Scala
-- `[ ]` Support stable de la classification à 3 classes
+- `[x]` Support stable de la classification à 3 classes
 - `[ ]` Application Streamlit de démonstration
 - `[ ]` Visualisation explicative de la zone pathologique
 - `[ ]` Documentation finale du projet

@@ -9,7 +9,7 @@ Responsable du premier POC de localisation, avec Grad-CAM comme point de départ
 Implémenter une première méthode d'explicabilité utilisable dans le projet, avec Grad-CAM comme piste principale.
 
 Le travail attendu à ce stade est avant tout un POC Python dans un notebook, en s'appuyant sur les données actuelles du projet, notamment `output/features.parquet`.
-Mohammad peut commencer immédiatement avec la version actuelle du projet, même si la classification est encore en 2 classes à ce stade. L'objectif immédiat est d'évaluer visuellement la méthode, pas de l'intégrer tout de suite au pipeline final.
+Mohammad peut commencer immédiatement avec la version actuelle du projet, qui repose maintenant sur une classification à 3 classes. L'objectif immédiat est d'évaluer visuellement la méthode, pas de l'intégrer tout de suite au pipeline final.
 Mohammad peut également regarder le projet Spark Core du groupe : [`../../spark-core/project/MRI-Brain-Tumor-Classification`](../../spark-core/project/MRI-Brain-Tumor-Classification), pour s'inspirer de l'organisation déjà utilisée autour du modèle et des notebooks.
 
 ## Tâches principales

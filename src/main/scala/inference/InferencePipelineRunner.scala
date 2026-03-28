@@ -44,20 +44,19 @@ object InferencePipelineRunner {
 
                 override def next(): PredictionRow = {
                     val row = rows.next()
-                    val score = predictor.predict(
+                    val scores = predictor.predict(
                         row.features,
                         row.featureHeight,
                         row.featureWidth
                     )
 
-                    val predictedLabelId = 
-                        if (score >= 0.5f) 1 else 0
+                    val (predictedScore, predictedLabelId) = scores.zipWithIndex.maxBy { case (score, index) => score }
 
                     PredictionRow(
                         split = row.split,
                         labelId = row.labelId,
                         predictedLabelId = predictedLabelId,
-                        score = score 
+                        score = predictedScore
                     )
                 }
             }

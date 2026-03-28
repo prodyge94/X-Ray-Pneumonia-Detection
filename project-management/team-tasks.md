@@ -69,17 +69,19 @@ Responsable :
 Ordre des tâches :
 - `[x]` Vérifier la structure exacte du dataset
 - `[x]` Décider officiellement le passage à 3 classes
-- `[ ]` Confirmer le mapping final des classes
-- `[ ]` Reconstruire un split de validation cohérent
-- `[ ]` Adapter le préprocessing
-- `[ ]` Adapter l'entraînement TensorFlow
-- `[ ]` Adapter l'inférence Scala
+- `[x]` Confirmer le mapping final des classes
+- `[x]` Reconstruire un split de validation cohérent
+- `[x]` Adapter le préprocessing
+- `[x]` Adapter l'entraînement TensorFlow
+- `[x]` Adapter l'inférence Scala
 - `[ ]` Revoir les sorties et les métriques
 
 Livrable attendu :
 - un pipeline complet cohérent en 3 classes, du préprocessing jusqu'à l'inférence
 - un mapping de labels clairement défini et utilisé partout
-- un split de validation exploitable pour l'entraînement et l'évaluation
+- un split de validation équilibré et exploitable pour l'entraînement et l'évaluation
+- un préprocessing 3 classes fonctionnel
+- une inférence Spark Scala 3 classes fonctionnelle
 
 ### 2. Mohammad — Implémentation de la localisation principale
 
@@ -159,6 +161,12 @@ Livrable attendu :
 - `[x]` Pipeline d'inférence Spark Scala
 - `[x]` Script `./xray`
 - `[x]` Bootstrap Conda et hooks d'environnement
+- `[x]` Passage du pipeline à 3 classes
+- `[x]` Split de validation équilibré mis en place
+- `[x]` Préprocessing 3 classes fonctionnel
+- `[x]` Entraînement TensorFlow 3 classes
+- `[x]` Export du modèle 3 classes en `SavedModel`
+- `[x]` Inférence Spark Scala 3 classes
 
 ## Suivi rapide
 
@@ -168,10 +176,11 @@ Livrable attendu :
 - `[x]` Passage du projet à 3 classes
 - `[x]` Démarrage de l'explicabilité avec Grad-CAM comme piste principale
 - `[x]` Flux de démonstration Streamlit fixé : `demo/input/` -> `demo/features.parquet/` -> `demo/predictions.parquet/`
+- `[x]` Mapping final retenu : `NORMAL = 0`, `PNEUMONIA_BACTERIA = 1`, `PNEUMONIA_VIRUS = 2`
+- `[x]` Le split `val` est conservé puis complété depuis `train` jusqu'à 100 exemples par classe
 
 ### Prochaines actions
 
-- `[ ]` Définir le mapping final des 3 classes
-- `[ ]` Reconstruire un split de validation cohérent
+- `[ ]` Revoir les sorties et les métriques détaillées du pipeline 3 classes
 - `[ ]` Lancer les premières explorations sur les méthodes de localisation
 - `[ ]` Démarrer l'implémentation Streamlit

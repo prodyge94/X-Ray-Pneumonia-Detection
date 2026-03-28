@@ -12,8 +12,13 @@ final case class RunConfig(
   imageExtensions: Seq[String] = Seq("jpg", "jpeg", "png"),
   imageSize: Int = 128,
   resizeMode: String = "fit",
+  targetValCountPerClass: Int = 100,
   featuresOutputPath: String = "output/features.parquet",
-  labelMapping: Map[String, Int] = Map("NORMAL" -> 0, "PNEUMONIA" -> 1),
+  labelMapping: Map[String, Int] = Map(
+    "NORMAL" -> 0, 
+    "PNEUMONIA_BACTERIA" -> 1,
+    "PNEUMONIA_VIRUS" -> 2
+  ),
   batchSize: Int = 256,
   localThreads: Int = 2,
   shufflePartitions: Int = 4
@@ -26,6 +31,7 @@ final case class RunConfig(
       imageExtensions = imageExtensions,
       targetImageSize = (imageSize, imageSize),
       resizeMode = resizeMode.toLowerCase,
+      targetValCountPerClass = targetValCountPerClass,
       featuresOutputPath = featuresOutputPath,
       labelMapping = labelMapping
     )
@@ -33,6 +39,7 @@ final case class RunConfig(
 }
 
 object RunConfigLoader {
+
   final case class LoadResult(
     success: Boolean,
     config: Option[RunConfig],
@@ -40,6 +47,12 @@ object RunConfigLoader {
   )
 
   private val configPath = "conf/preprocessing.conf"
+
+  private val requiredTargetLabels: Seq[String] = Seq(
+    "NORMAL",
+    "PNEUMONIA_BACTERIA",
+    "PNEUMONIA_VIRUS"
+  )
 
   def shouldShowHelp(args: Array[String]): Boolean = {
     args.contains("--help") || args.contains("-h")
@@ -92,6 +105,8 @@ object RunConfigLoader {
   private def validate(runConfig: RunConfig): Seq[String] = {
     val errors = mutable.ArrayBuffer[String]()
 
+    validatePositiveInt("target-val-count-per-class", runConfig.targetValCountPerClass, errors)
+
     validatePositiveInt("image-size", runConfig.imageSize, errors)
     validatePositiveInt("batch-size", runConfig.batchSize, errors)
     validatePositiveInt("local-threads", runConfig.localThreads, errors)
@@ -102,11 +117,11 @@ object RunConfigLoader {
       errors += s"Unknown resize mode: '${runConfig.resizeMode}'. Supported values: scale, fit, cover"
     }
 
-    runConfig.categories.foreach { category =>
-      if (!runConfig.labelMapping.contains(category)) {
-        errors += s"Missing label mapping for: $category"
+    requiredTargetLabels.foreach { label =>
+      if (!runConfig.labelMapping.contains(label)) {
+        errors += s"Missing label mapping for: ${label}"
       }
-    }
+     }
 
     errors.toSeq
   }

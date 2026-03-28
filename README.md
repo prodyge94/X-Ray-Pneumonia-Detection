@@ -104,11 +104,10 @@ L'inférence :
 │   │   └── TensorflowPredictor.scala
 │   └── preprocess/
 │       ├── ImagePreprocessor.scala
-│       ├── PreprocessingConfig.scala
+│       ├── RunConfig.scala
 │       ├── PreprocessingMain.scala
 │       └── PreprocessingPipelineRunner.scala
 ├── README.md
-├── README_WIP.md
 └── xray
 ```
 
