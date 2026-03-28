@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+set -e
+
+cd "$(dirname "$0")"
+
+if [ $# -eq 0 ]; then
+  echo "Usage:"
+  echo "  ./scripts/xray compile"
+  echo "  ./scripts/xray preprocess"
+  echo "  ./scripts/xray inference"
+  exit 1
+fi
+
+if [ "$1" = "compile" ]; then
+  sbt --batch compile
+
+elif [ "$1" = "preprocess" ]; then
+  sbt --batch "runMain com.xray.detection.Main --service preprocess"
+
+elif [ "$1" = "inference" ]; then
+  sbt --batch "runMain com.xray.detection.Main --service inference"
+
+elif [ "$1" = "help" ]; then
+  echo "Usage:"
+  echo "  ./scripts/xray compile"
+  echo "  ./scripts/xray preprocess"
+  echo "  ./scripts/xray inference"
+
+else
+  echo "Unknown command: $1"
+  echo "Use: ./scripts/xray help"
+  exit 1
+fi
