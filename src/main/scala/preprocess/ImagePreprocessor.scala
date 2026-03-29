@@ -224,7 +224,9 @@ object ImagePreprocessor {
     val emptyLikeVectorizedDf = vectorizedDf.limit(0)
 
     val extraValDf = sampledValDfs
-      .reduceOption(_.unionByName(_))
+      .reduceOption { (leftDf, rightDf) =>
+        leftDf.unionByName(rightDf)
+      }
       .getOrElse(emptyLikeVectorizedDf)
 
     val selectedSourcePathsDf = extraValDf.select("sourcePath").distinct()

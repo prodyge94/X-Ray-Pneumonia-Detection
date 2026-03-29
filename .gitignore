@@ -1,6 +1,8 @@
 
 data/
 
+src/main/scala/learning
+
 .idea
 .vscode/
 .bloop/
